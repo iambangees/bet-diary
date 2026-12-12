@@ -17,17 +17,18 @@
   .wrap { max-width: 860px; margin: 0 auto; padding: 28px 16px 56px; }
   h1 { font-size: 34px; margin: 6px 0 2px; }
   .tag { color: var(--muted); margin: 0 0 22px; line-height: 1.55; }
-  .hero-img { width: 100%; border-radius: 16px; border: 1px solid var(--line); margin: 4px 0 20px; display: block; }
+  .hero-img { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); margin: 4px 0 20px; display: block; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-top: 20px; }
   .card h2 { font-size: 19px; margin: 0 0 6px; }
   .card p.hint { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 0 0 12px; }
-  .stats { display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 14px; }
+  .stats { display:grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 12px; margin-top: 14px; }
   .stat { background:#10170f; border:1px solid var(--line); border-radius: 12px; padding: 13px 14px; }
   .stat .k { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
   .stat .v { font-size: 23px; font-weight: 800; margin-top: 3px; }
   .stat .v.pos { color: var(--green); } .stat .v.neg { color: var(--red); }
   .stat .s { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-  table { width:100%; border-collapse: collapse; font-size: 14px; margin-top: 10px; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width:100%; min-width: 560px; border-collapse: collapse; font-size: 14px; margin-top: 10px; }
   th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
   th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
   td.num, th.num { text-align: right; white-space: nowrap; }
@@ -42,24 +43,25 @@
   .bar-row .bar i.neg { background: var(--red); }
   .bar-row .val { width: 110px; text-align:right; flex:none; font-variant-numeric: tabular-nums; }
   label { display:block; font-size: 13px; color: var(--muted); margin: 12px 0 4px; }
-  input, select { width:100%; background:#0d120d; color:var(--text); border:1px solid var(--line); border-radius:10px; padding: 10px 12px; font-size: 15px; font-family: inherit; }
+  input, select { width:100%; min-width: 0; background:#0d120d; color:var(--text); border:1px solid var(--line); border-radius:10px; padding: 10px 12px; font-size: 16px; min-height: 44px; font-family: inherit; }
   input:focus, select:focus { outline: 2px solid var(--green); border-color: transparent; }
   .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
   .grid3 { display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 14px; }
-  button { background: var(--green); color:#08130a; border:0; border-radius: 10px; padding: 12px 18px; font-size: 15px; font-weight: 700; cursor: pointer; }
+  button { background: var(--green); color:#08130a; border:0; border-radius: 10px; padding: 12px 18px; min-height: 44px; font-size: 15px; font-weight: 700; cursor: pointer; }
   button.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); font-weight: 600; }
   button.danger { background: transparent; color: var(--red); border: 1px solid #6e2a22; font-weight: 600; }
-  button.sm { padding: 5px 10px; font-size: 13px; border-radius: 8px; }
+  button.sm { padding: 8px 12px; font-size: 13px; border-radius: 8px; min-width: 40px; min-height: 40px; }
   .row { display:flex; gap:10px; margin-top: 14px; flex-wrap: wrap; align-items: center; }
   .filters { display:flex; gap:8px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
-  .filters select { width:auto; padding: 8px 10px; font-size: 14px; }
-  .filters input { width: 200px; padding: 8px 10px; font-size: 14px; }
-  .chip { background:#10170f; border:1px solid var(--line); color:var(--text); border-radius: 20px; padding: 7px 13px; font-size: 13.5px; font-weight: 600; cursor:pointer; }
+  .filters select { width:auto; max-width: 100%; padding: 8px 10px; font-size: 16px; min-height: 40px; }
+  .filters input { flex: 1 1 160px; width: auto; min-width: 0; padding: 8px 10px; font-size: 16px; min-height: 40px; }
+  .chip { background:#10170f; border:1px solid var(--line); color:var(--text); border-radius: 20px; padding: 9px 13px; min-height: 40px; font-size: 13.5px; font-weight: 600; cursor:pointer; }
   .chip.on { background: var(--green); color:#08130a; border-color: var(--green); }
   .foot { color: var(--muted); font-size: 13px; line-height: 1.6; margin-top: 30px; }
   .note { font-size: 13px; color: var(--muted); line-height: 1.55; }
   .empty { color: var(--muted); padding: 18px 4px; font-size: 14.5px; }
-  @media (max-width: 640px) { .grid2, .grid3 { grid-template-columns: 1fr; } .bar-row .lbl { width: 110px; } .bar-row .val { width: 84px; } table { font-size: 13px; } }
+  @media (max-width: 640px) { .grid2, .grid3 { grid-template-columns: 1fr; } .card { padding: 16px; } .bar-row { gap: 8px; font-size: 13px; } .bar-row .lbl { width: 100px; } .bar-row .val { width: 78px; } table { font-size: 13px; } }
+  .bangees-more a { display:inline-block; padding:10px 6px; }
 </style>
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -123,7 +125,7 @@
       <select id="sportFilter"><option value="">All sports</option></select>
       <input type="text" id="q" placeholder="Search picks…">
     </div>
-    <div style="overflow-x:auto"><table>
+    <div class="table-wrap"><table>
       <thead><tr><th>Date</th><th>Pick</th><th class="num">Odds</th><th class="num">Stake</th><th>Result</th><th class="num">Return</th><th class="num">P/L</th><th></th></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
