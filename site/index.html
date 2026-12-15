@@ -62,6 +62,60 @@
   .empty { color: var(--muted); padding: 18px 4px; font-size: 14.5px; }
   @media (max-width: 640px) { .grid2, .grid3 { grid-template-columns: 1fr; } .card { padding: 16px; } .bar-row { gap: 8px; font-size: 13px; } .bar-row .lbl { width: 100px; } .bar-row .val { width: 78px; } table { font-size: 13px; } }
   .bangees-more a { display:inline-block; padding:10px 6px; }
+  /* Icon + polish pass */
+  body{background:radial-gradient(900px 480px at 88% -5%,rgba(94,200,110,.15),transparent 60%),radial-gradient(800px 520px at 0% 35%,rgba(255,210,62,.09),transparent 60%),var(--bg)}
+  .ic{flex:none;vertical-align:-3px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand-tile{width:54px;height:54px;flex:none;display:grid;place-items:center;border-radius:16px;color:#08130a;background:linear-gradient(135deg,var(--green),#2f9e57);box-shadow:0 10px 26px rgba(80,200,110,.32)}
+  .brand-tile .ic{vertical-align:0}
+  h1{background:linear-gradient(92deg,#fff 35%,var(--green) 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .privacy{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;margin:0 0 18px}
+  .privacy .ic{color:var(--green)}
+  .card{background:linear-gradient(165deg,rgba(255,255,255,.04),rgba(255,255,255,0) 55%),var(--card);box-shadow:0 16px 40px rgba(0,0,0,.34);animation:rise .35s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .card h2{display:flex;align-items:center;gap:10px}
+  .h-ic{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:11px;background:rgba(94,200,110,.14);color:var(--green)}
+  .h-ic .ic{vertical-align:0}
+  .sub-h{display:flex;align-items:center;gap:7px}
+  .sub-h .ic{color:var(--yellow)}
+  .stat{transition:transform .15s,border-color .15s}
+  .stat:hover{transform:translateY(-2px);border-color:#3d4a3e}
+  .stat .k{display:flex;align-items:center;gap:6px}
+  .stat .k .ic{color:var(--green)}
+  button{display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,box-shadow .15s,border-color .15s,color .15s}
+  button:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.32)}
+  button:active{transform:translateY(0)}
+  button:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+  .chip{display:inline-flex;align-items:center;gap:6px;transition:all .15s}
+  .chip:hover{border-color:var(--green)}
+  .search-wrap{position:relative;flex:1 1 160px;display:flex}
+  .search-wrap .search-ic{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted);display:grid;place-items:center;pointer-events:none}
+  .search-wrap input{padding-left:38px;width:100%}
+  input,select{transition:border-color .18s,box-shadow .18s}
+  input:focus,select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(94,200,110,.22)}
+  .pill{display:inline-flex;align-items:center;gap:5px}
+  .del-btn{color:var(--muted)}
+  .del-btn:hover{color:var(--red);border-color:#6e2a22}
+  .empty{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:26px 10px}
+  .empty .e-ic{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:rgba(94,200,110,.12);color:var(--green)}
+  .foot{display:flex;gap:10px;align-items:flex-start}
+  .foot .ic{color:var(--yellow);margin-top:2px}
+  .bangees-more a{display:inline-flex;align-items:center;gap:8px}
+  .bangees-more a .ic{transition:transform .18s}
+  .bangees-more a:hover .ic{transform:translateX(3px)}
+  /* Mobile: slips become cards, no side-scroll */
+  @media (max-width:640px){
+    .table-wrap{overflow:visible}
+    table{min-width:0}
+    thead{display:none}
+    tbody tr{display:block;background:#10170f;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+    tbody td{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px dashed #242d25;padding:7px 0;text-align:right}
+    tbody td:last-child{border-bottom:0;justify-content:flex-end}
+    tbody td::before{content:attr(data-l);color:var(--muted);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;text-align:left;flex:none}
+    tbody td.pick-cell{text-align:right}
+    .bar-row .lbl{width:96px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -70,27 +124,28 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>Bet Diary</h1>
+  <div class="brand"><span class="brand-tile" data-icon="diaryChart" data-icon-size="30"></span><h1>Bet Diary</h1></div>
   <p class="tag">Your private Stake record. Log each slip and see the real numbers — win rate, profit/loss by sport and by odds range — instead of remembering the wins and forgetting the losses. Everything stays in your browser: no account, no upload, nothing shared.</p>
+  <p class="privacy"><span data-icon="lock" data-icon-size="15"></span>Private by design — your data never leaves this browser</p>
   <img class="hero-img" src="banner.png" alt="Bet Diary — a ledger with a rising and falling line">
 
   <div class="card">
-    <h2>The scoreboard</h2>
+    <h2><span class="h-ic" data-icon="trophy" data-icon-size="19"></span>The scoreboard</h2>
     <p class="hint">Settled bets only for win rate and ROI. Pending bets count in the stake total only once they settle — until then they sit below, marked pending.</p>
     <div class="stats" id="stats"></div>
   </div>
 
   <div class="card">
-    <h2>Where the money goes</h2>
+    <h2><span class="h-ic" data-icon="chart" data-icon-size="19"></span>Where the money goes</h2>
     <p class="hint">Profit/loss on settled bets, split two ways. Short odds win often and pay little; long odds are the bolder play — this is where you see which one actually pays you.</p>
-    <h3 style="margin:16px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)">By sport</h3>
+    <h3 class="sub-h" style="margin:16px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)"><span data-icon="target" data-icon-size="15"></span>By sport</h3>
     <div id="bySport"></div>
-    <h3 style="margin:18px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)">By odds</h3>
+    <h3 class="sub-h" style="margin:18px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)"><span data-icon="percent" data-icon-size="15"></span>By odds</h3>
     <div id="byOdds"></div>
   </div>
 
   <div class="card">
-    <h2>Log a bet</h2>
+    <h2><span class="h-ic" data-icon="plus" data-icon-size="19"></span>Log a bet</h2>
     <div class="grid3">
       <div><label for="fDate">Date</label><input type="date" id="fDate"></div>
       <div><label for="fSport">Sport</label><select id="fSport">
@@ -111,43 +166,45 @@
     </div>
     <div><label for="fNote">Note (optional)</label><input type="text" id="fNote" placeholder="e.g. live bet, cashed out early"></div>
     <div><label for="fRet">Amount returned (₦) — only if won/refunded and no odds above</label><input type="number" id="fRet" step="0.01" min="0" placeholder="e.g. 15.00"></div>
-    <div class="row"><button id="btnAdd">Add to the diary</button><span class="note" id="addMsg"></span></div>
+    <div class="row"><button id="btnAdd"><span data-icon="plus" data-icon-size="17"></span>Add to the diary</button><span class="note" id="addMsg"></span></div>
   </div>
 
   <div class="card">
-    <h2>Every slip</h2>
+    <h2><span class="h-ic" data-icon="ticket" data-icon-size="19"></span>Every slip</h2>
     <div class="filters">
-      <button class="chip on" data-f="all">All</button>
-      <button class="chip" data-f="won">Won</button>
-      <button class="chip" data-f="lost">Lost</button>
-      <button class="chip" data-f="refund">Refunded</button>
-      <button class="chip" data-f="pending">Pending</button>
+      <button class="chip on" data-f="all"><span data-icon="layers" data-icon-size="14"></span>All</button>
+      <button class="chip" data-f="won"><span data-icon="checkCircle" data-icon-size="14"></span>Won</button>
+      <button class="chip" data-f="lost"><span data-icon="xCircle" data-icon-size="14"></span>Lost</button>
+      <button class="chip" data-f="refund"><span data-icon="undo" data-icon-size="14"></span>Refunded</button>
+      <button class="chip" data-f="pending"><span data-icon="clock" data-icon-size="14"></span>Pending</button>
       <select id="sportFilter"><option value="">All sports</option></select>
-      <input type="text" id="q" placeholder="Search picks…">
+      <span class="search-wrap"><span class="search-ic" data-icon="search" data-icon-size="16"></span><input type="text" id="q" placeholder="Search picks…" aria-label="Search picks"></span>
     </div>
     <div class="table-wrap"><table>
       <thead><tr><th>Date</th><th>Pick</th><th class="num">Odds</th><th class="num">Stake</th><th>Result</th><th class="num">Return</th><th class="num">P/L</th><th></th></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
-    <div class="empty" id="emptyMsg" style="display:none">Nothing matches — clear the filters or log your first bet above.</div>
+    <div class="empty" id="emptyMsg" style="display:none"><span class="e-ic" data-icon="ticket" data-icon-size="24"></span><span>Nothing matches — clear the filters or log your first bet above.</span></div>
   </div>
 
   <div class="card">
-    <h2>Your data</h2>
+    <h2><span class="h-ic" data-icon="database" data-icon-size="19"></span>Your data</h2>
     <p class="hint">The diary lives only in this browser (localStorage). Export a backup before clearing your browser data — and import it back on another device the same way.</p>
     <div class="row">
-      <button class="ghost" id="btnExport">Export JSON</button>
-      <button class="ghost" id="btnImport">Import JSON</button>
+      <button class="ghost" id="btnExport"><span data-icon="download" data-icon-size="16"></span>Export JSON</button>
+      <button class="ghost" id="btnImport"><span data-icon="upload" data-icon-size="16"></span>Import JSON</button>
       <input type="file" id="fileImport" accept=".json,application/json" style="display:none">
-      <button class="ghost" id="btnReset">Restore my Nov history</button>
-      <button class="danger" id="btnClear">Clear everything</button>
+      <button class="ghost" id="btnReset"><span data-icon="refresh" data-icon-size="16"></span>Restore my Nov history</button>
+      <button class="danger" id="btnClear"><span data-icon="trash" data-icon-size="16"></span>Clear everything</button>
     </div>
     <p class="note" id="dataMsg" style="margin-top:12px"></p>
   </div>
 
-  <p class="foot">Seeded with your real Nov 6–10 rounds on the belugallary account, as recorded in chat: Round 1 (7 Nov, 5 × ₦50), Round 2 (8 Nov, 5 × ₦50), the first ₦10 spread (8 Nov, 12 bets), the Juventus live bet, the self-placed 35-leg multi, the Mines session, Spread 2 (9 Nov, 23 × ₦10), Mini-spread 1 and Mini-spread 2. Results come from public match reports and Stake checks at the time; the final balances were expected figures, not all Stake-confirmed, and your own Mines play after 9 Nov is not in here. A refund counts as its stake returned. Nothing here is a tip and no pick is a guaranteed win — the diary just shows what actually happened.</p>
+  <p class="foot"><span data-icon="info" data-icon-size="17"></span><span>Seeded with your real Nov 6–10 rounds on the belugallary account, as recorded in chat: Round 1 (7 Nov, 5 × ₦50), Round 2 (8 Nov, 5 × ₦50), the first ₦10 spread (8 Nov, 12 bets), the Juventus live bet, the self-placed 35-leg multi, the Mines session, Spread 2 (9 Nov, 23 × ₦10), Mini-spread 1 and Mini-spread 2. Results come from public match reports and Stake checks at the time; the final balances were expected figures, not all Stake-confirmed, and your own Mines play after 9 Nov is not in here. A refund counts as its stake returned. Nothing here is a tip and no pick is a guaranteed win — the diary just shows what actually happened.</span></p>
 </div>
+<script src="icons.js"></script>
 <script>
+const IC = DiaryIcons; IC.hydrate();
 const KEY = 'bet-diary-v1';
 // Seed: your real rounds, 6–10 Nov 2026 (belugallary). ret = amount returned (stake included on a win/refund).
 const SEED = [
@@ -234,13 +291,13 @@ function render() {
   const roi = staked ? Math.round(pl / staked * 1000) / 10 : 0;
   const pend = bets.filter(b => !settled(b)).length;
   document.getElementById('stats').innerHTML =
-    stat('Total staked', fmt(staked), s.length + ' settled bets') +
-    stat('Returned', fmt(returned), 'incl. refunds') +
-    stat('Profit / loss', fmtSigned(pl), pl === 0 ? 'breakeven' : (pl > 0 ? 'in profit' : 'down overall'), pl > 0 ? 'pos' : (pl < 0 ? 'neg' : '')) +
-    stat('Win rate', wr + '%', won + ' won · ' + lost + ' lost') +
-    stat('ROI', (roi > 0 ? '+' : '') + roi + '%', 'return on staked') +
-    stat('Pending', String(pend), pend === 1 ? 'bet still open' : 'bets still open');
-  function stat(k, v, sub, cls) { return '<div class="stat"><div class="k">' + k + '</div><div class="v ' + (cls || '') + '">' + esc(v) + '</div><div class="s">' + esc(sub) + '</div></div>'; }
+    stat('wallet', 'Total staked', fmt(staked), s.length + ' settled bets') +
+    stat('undo', 'Returned', fmt(returned), 'incl. refunds') +
+    stat(pl < 0 ? 'trendDown' : 'trendUp', 'Profit / loss', fmtSigned(pl), pl === 0 ? 'breakeven' : (pl > 0 ? 'in profit' : 'down overall'), pl > 0 ? 'pos' : (pl < 0 ? 'neg' : '')) +
+    stat('target', 'Win rate', wr + '%', won + ' won · ' + lost + ' lost') +
+    stat('percent', 'ROI', (roi > 0 ? '+' : '') + roi + '%', 'return on staked') +
+    stat('clock', 'Pending', String(pend), pend === 1 ? 'bet still open' : 'bets still open');
+  function stat(ic, k, v, sub, cls) { return '<div class="stat"><div class="k">' + IC.icon(ic, 14) + k + '</div><div class="v ' + (cls || '') + '">' + esc(v) + '</div><div class="s">' + esc(sub) + '</div></div>'; }
   renderGroups('bySport', groupBy(s, b => b.sport));
   renderGroups('byOdds', groupBy(s.filter(b => b.odds), b => !b.odds ? 'No odds' : b.odds < 1.30 ? 'Short · under 1.30' : b.odds < 2.00 ? 'Mid · 1.30–1.99' : 'Long · 2.00+'));
   const q = (document.getElementById('q').value || '').toLowerCase();
@@ -252,16 +309,17 @@ function render() {
   const tb = document.getElementById('rows');
   tb.innerHTML = rows.map(b => {
     const r = retOf(b), p = settled(b) ? r - b.stake : null;
-    return '<tr><td style="white-space:nowrap">' + esc(b.d) + '<br><span style="color:var(--muted);font-size:12px">' + esc(b.round || '') + '</span></td>' +
-      '<td>' + esc(b.pick) + '<br><span style="color:var(--muted);font-size:12px">' + esc(b.sport) + (b.note ? ' · ' + esc(b.note) : '') + '</span></td>' +
-      '<td class="num">' + (b.odds ? b.odds.toFixed(2) : '—') + '</td>' +
-      '<td class="num">' + fmt(b.stake) + '</td>' +
-      '<td><span class="pill ' + b.result + '">' + b.result + '</span></td>' +
-      '<td class="num">' + (settled(b) ? fmt(r) : '—') + '</td>' +
-      '<td class="num ' + (p == null ? '' : p > 0 ? 'pos' : p < 0 ? 'neg' : '') + '">' + (p == null ? '—' : fmtSigned(p)) + '</td>' +
-      '<td><button class="ghost sm" data-del="' + b.id + '">✕</button></td></tr>';
+    const pillIc = { won: 'checkCircle', lost: 'xCircle', refund: 'undo', pending: 'clock' }[b.result] || 'info';
+    return '<tr><td data-l="Date" style="white-space:nowrap">' + esc(b.d) + '<br><span style="color:var(--muted);font-size:12px">' + esc(b.round || '') + '</span></td>' +
+      '<td data-l="Pick" class="pick-cell">' + esc(b.pick) + '<br><span style="color:var(--muted);font-size:12px">' + esc(b.sport) + (b.note ? ' · ' + esc(b.note) : '') + '</span></td>' +
+      '<td data-l="Odds" class="num">' + (b.odds ? b.odds.toFixed(2) : '—') + '</td>' +
+      '<td data-l="Stake" class="num">' + fmt(b.stake) + '</td>' +
+      '<td data-l="Result"><span class="pill ' + b.result + '">' + IC.icon(pillIc, 13) + b.result + '</span></td>' +
+      '<td data-l="Return" class="num">' + (settled(b) ? fmt(r) : '—') + '</td>' +
+      '<td data-l="P/L" class="num ' + (p == null ? '' : p > 0 ? 'pos' : p < 0 ? 'neg' : '') + '">' + (p == null ? '—' : fmtSigned(p)) + '</td>' +
+      '<td data-l=""><button class="ghost sm del-btn" data-del="' + b.id + '" aria-label="Delete this bet">' + IC.icon('trash', 15) + '</button></td></tr>';
   }).join('');
-  document.getElementById('emptyMsg').style.display = rows.length ? 'none' : 'block';
+  document.getElementById('emptyMsg').style.display = rows.length ? 'none' : 'flex';
   const sports = [...new Set(bets.map(b => b.sport))].sort();
   const sel = document.getElementById('sportFilter');
   const cur = sel.value;
@@ -301,7 +359,8 @@ document.getElementById('btnAdd').addEventListener('click', () => {
   msg.textContent = 'Logged. ' + (result === 'pending' ? 'Remember to mark it won or lost when it settles — delete it here and re-add, or edit the row below.' : 'Scoreboard updated.');
 });
 document.getElementById('rows').addEventListener('click', e => {
-  const id = e.target.getAttribute && e.target.getAttribute('data-del');
+  const btn = e.target.closest && e.target.closest('[data-del]');
+  const id = btn && btn.getAttribute('data-del');
   if (!id) return;
   bets = bets.filter(b => b.id !== id); save(); render();
 });
@@ -338,7 +397,7 @@ document.getElementById('btnClear').addEventListener('click', () => {
 render();
 </script>
 
-<footer class="bangees-more" style="margin-top:44px;background:#081226;color:#e8eefc;padding:22px 16px 26px;text-align:center;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;"><nav style="font-size:15px;line-height:2;"><a href="https://iambangees.github.io/bangees-hub/" style="color:#cfe0ff;text-decoration:none;font-weight:600;">More projects by Bangees →</a></nav></footer>
-<script>if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(function(){}); }</script>
+<footer class="bangees-more" style="margin-top:44px;background:#081226;color:#e8eefc;padding:22px 16px 26px;text-align:center;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;"><nav style="font-size:15px;line-height:2;"><a href="https://iambangees.github.io/bangees-hub/" style="color:#cfe0ff;text-decoration:none;font-weight:600;"><span data-icon="sparkles" data-icon-size="16"></span>More projects by Bangees<span data-icon="arrow" data-icon-size="16"></span></a></nav></footer>
+<script>if (window.DiaryIcons) DiaryIcons.hydrate(); if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(function(){}); }</script>
 </body>
 </html>
